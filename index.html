@@ -2,241 +2,174 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Eres el amor de mi vida ❤️</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi amor</title>
   <style>
     body {
       margin: 0;
       padding: 0;
-      background: linear-gradient(to bottom, #ffe0e9, #fff);
-      overflow: hidden;
-      font-family: 'Segoe Script', cursive;
+      font-family: "Arial", sans-serif;
+      overflow-x: hidden;
+      background: #fbe8fa; /* fondo rosa-lila pastel suave */
       text-align: center;
-      height: 100vh;
-    }
-
-    h1 {
-      margin-top: 20px;
-      font-size: 8vw;
-      color: #c2185b;
-      text-shadow: 2px 2px 6px #f8bbd0;
-      z-index: 2;
       position: relative;
+      min-height: 100vh;
     }
 
-    /* Palabras de fondo "Te amo" */
-    .floating-text {
+    /* Encabezado */
+    header {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #c17de0; /* morado pastel romántico */
+      padding: 20px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Corazones cayendo */
+    .corazon {
+      position: fixed;
+      top: -10px;
+      font-size: 1.5rem;
+      animation: caer 5s linear infinite;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+
+    /* Palabras Te Amo en fondo */
+    .te-amo {
       position: absolute;
-      font-size: 6vw;
-      color: rgba(194, 24, 91, 0.2);
-      animation: fadeInOut 6s infinite;
-      user-select: none;
+      font-size: 2rem;
+      animation: aparecer 4s infinite; /* más lenta */
       pointer-events: none;
+      text-shadow: 1px 1px 2px #cb91e6(240, 225, 225, 0.6); /* resaltar */
     }
 
-    @keyframes fadeInOut {
-      0% { opacity: 0; transform: scale(0.5); }
-      20% { opacity: 1; transform: scale(1); }
-      80% { opacity: 1; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.2); }
+    @keyframes aparecer {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 0.5; } /* más visible */
     }
 
-    /* Corazones flotando */
-    .heart {
-      position: absolute;
-      color: red;
-      font-size: 6vw;
-      animation: float 8s linear forwards;
-      opacity: 0.8;
-    }
-
-    @keyframes float {
-      0% { transform: translateY(-10vh) scale(0.8); opacity: 1; }
-      100% { transform: translateY(110vh) scale(1.5); opacity: 0; }
-    }
-
-    /* Pingüinos */
-    .penguins {
-      position: absolute;
-      bottom: 15vh;
-      width: 100%;
+    /* Pinguinos / imagen */
+    .pinguinos {
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 18vw;
+      margin: 20px 0;
+    }
+    .pinguinos img {
+      width: 160px;
+      max-width: 40vw;
+      animation: acercar 4s infinite alternate;
     }
 
-    .penguin {
-      transition: transform 2s ease-in-out;
-    }
-
-    .penguin.left {
-      margin-right: 20px;
-    }
-
-    .penguin.right {
-      margin-left: 20px;
-    }
-
-    .penguins.kiss .left {
-      transform: translateX(15px);
-    }
-
-    .penguins.kiss .right {
-      transform: translateX(-15px);
+    @keyframes acercar {
+      0% { transform: translateX(-20px); }
+      100% { transform: translateX(20px); }
     }
 
     /* Botón carta */
-    .letter-button {
-      position: absolute;
-      bottom: 8vh;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #e91e63;
+    .carta-btn {
+      padding: 15px 25px;
+      background: #d699f0; /* morado pastel */
       color: #fff;
       border: none;
-      padding: 15px 25px;
-      font-size: 5vw;
       border-radius: 12px;
+      font-size: 1.2rem;
+      margin-top: 20px;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      transition: transform 0.3s;
-      z-index: 2;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+      transition: background 0.3s, transform 0.2s;
     }
-
-    .letter-button:hover {
-      transform: translateX(-50%) scale(1.05);
+    .carta-btn:hover {
+      background: #b86fd9; /* morado más intenso */
+      transform: scale(1.05);
     }
 
     /* Carta */
-    .letter {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      background: #fff;
-      border: 2px solid #e91e63;
-      border-radius: 12px;
-      padding: 20px;
-      width: 85%;
-      max-width: 400px;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.3);
-      transition: transform 0.5s ease-in-out;
-      z-index: 3;
-    }
-
-    .letter.open {
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    .letter h2 {
-      margin: 0;
-      color: #e91e63;
-      font-size: 6vw;
-    }
-
-    .letter p {
-      margin-top: 12px;
-      font-size: 4.5vw;
-      line-height: 1.5;
-      color: #333;
-    }
-
-    /* Fondo semitransparente al abrir carta */
-    .overlay {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.5);
+    .carta {
       display: none;
-      z-index: 2;
+      margin: 20px auto;
+      padding: 20px;
+      max-width: 90%;
+      background: #fff0f8; /* rosa-lila suave */
+      border-radius: 18px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+      font-size: 1.1rem;
+      color: #5d2a6b; /* morado oscuro para texto */
     }
 
-    .overlay.show {
-      display: block;
+    footer {
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 1rem;
+      background: #e9c8f8; /* rosa-morado pastel */
+      color: #8b4da6; /* morado elegante */
+      border-top: 2px solid #c17de0;
     }
   </style>
 </head>
 <body>
-  <h1>Eres el amor de mi vida 💖</h1>
+  <header>Eres el amor de mi vida ❤️</header>
 
-  <!-- Palabras flotantes "Te amo" -->
-  <div id="floatingWords"></div>
-
-  <!-- Pingüinos -->
-  <div class="penguins" id="penguins">
-    <div class="penguin left">🐧</div>
-    <div class="penguin right">🐧</div>
+  <!-- Pinguinos / imagen -->
+  <div class="pinguinos">
+    <img src="gatos.png" alt="Pingüino 1">
   </div>
 
-  <!-- Botón carta -->
-  <button class="letter-button" id="openLetter">💌 Ver mi carta</button>
+  <!-- Botón de carta -->
+  <button class="carta-btn" onclick="mostrarCarta()">💌 Ver mi carta de amor</button>
 
-  <!-- Carta de amor -->
-  <div class="overlay" id="overlay"></div>
-  <div class="letter" id="loveLetter">
-    <h2>Mi amor 💕</h2>
-    <p>
-      Eres mi todo, mi razón de sonreír cada día.  
-      Amo tu sonrisa, tu ternura, tu forma de abrazarme y cómo haces que el mundo sea mejor solo con existir.  
-      Gracias por ser tú, gracias por estar en mi vida.  
-      Te amo más de lo que las palabras pueden expresar. ❤️
-    </p>
+  <!-- Carta -->
+  <div class="carta" id="carta">
+    Mi amor Alejandra 💕,<br><br>
+    Solo quiero recordarte lo mucho que te amo. Eres mi inspiración, mi felicidad y mi razón de sonreír cada día. 
+    Adoro tu forma de ser, tu risa, tus abrazos y cada momento a tu lado. 
+    Gracias por existir y hacer mi vida tan maravillosa. 💖<br><br>
+    Con todo mi corazón. alex<br>
   </div>
+
+  <!-- Footer -->
+  <footer>
+    La mujer más bella: <b>Alejandra Marmolejo</b> 💕 <br>
+    P.D: De el amor de tu vida.<br>
+  </footer>
 
   <script>
-    // Corazones cayendo
-    function createHeart() {
-      const heart = document.createElement("div");
-      heart.classList.add("heart");
-      heart.textContent = "❤️";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (20 + Math.random() * 30) + "px";
-      heart.style.animationDuration = (5 + Math.random() * 4) + "s";
-      document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 9000);
+    // Generar corazones cayendo
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+      const colores = ["#f8bbd0","#d699f0","#e9c8f8","#fff0f5"]; // rosa y morado pastel
+      corazon.style.color = colores[Math.floor(Math.random() * colores.length)];
+      corazon.innerText = "❤";
+      document.body.appendChild(corazon);
+      setTimeout(() => corazon.remove(), 5000);
     }
-    setInterval(createHeart, 500);
+    setInterval(crearCorazon, 300);
 
-    // Palabras "Te amo" flotantes
-    function createWord() {
-      const word = document.createElement("div");
-      word.classList.add("floating-text");
-      word.textContent = "Te amo";
-      word.style.top = Math.random() * 90 + "vh";
-      word.style.left = Math.random() * 80 + "vw";
-      word.style.animationDuration = (5 + Math.random() * 3) + "s";
-      document.getElementById("floatingWords").appendChild(word);
-
-      setTimeout(() => {
-        word.remove();
-      }, 6000);
+    // Generar palabras "Te Amo"
+    function crearTeAmo() {
+      const texto = document.createElement("div");
+      texto.classList.add("te-amo");
+      texto.style.left = Math.random() * 90 + "vw";
+      texto.style.top = Math.random() * 80 + "vh";
+      const colores = ["rgba(248,187,208,0.4)","rgba(214,153,240,0.4)","rgba(233,200,248,0.4)"];
+      texto.style.color = colores[Math.floor(Math.random() * colores.length)];
+      texto.innerText = "Te Amo";
+      document.body.appendChild(texto);
+      setTimeout(() => texto.remove(), 6000);
     }
-    setInterval(createWord, 2000);
+    setInterval(crearTeAmo, 1000);
 
-    // Pingüinos beso automático
-    const penguins = document.getElementById("penguins");
-    setTimeout(() => {
-      penguins.classList.add("kiss");
-    }, 1500);
-
-    // Carta
-    const openLetter = document.getElementById("openLetter");
-    const loveLetter = document.getElementById("loveLetter");
-    const overlay = document.getElementById("overlay");
-
-    openLetter.addEventListener("click", () => {
-      loveLetter.classList.add("open");
-      overlay.classList.add("show");
-    });
-
-    overlay.addEventListener("click", () => {
-      loveLetter.classList.remove("open");
-      overlay.classList.remove("show");
-    });
+    // Mostrar carta
+    function mostrarCarta() {
+      document.getElementById("carta").style.display = "block";
+    }
   </script>
 </body>
 </html>
